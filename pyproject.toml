@@ -24,9 +24,9 @@ test = ["pytest>=7.0", "pytest-cov>=4.0"]
 dev = ["pytest>=7.0", "pytest-cov>=4.0", "ruff>=0.4.0"]
 
 [project.urls]
-Homepage = "https://github.com/hummbl-dev/hummbl-library"
-Repository = "https://github.com/hummbl-dev/hummbl-library"
-Issues = "https://github.com/hummbl-dev/hummbl-library/issues"
+Homepage = "https://anvil.tail0ff7b3.ts.net/HUMMBL/hummbl-library"
+Repository = "https://anvil.tail0ff7b3.ts.net/HUMMBL/hummbl-library"
+Issues = "https://anvil.tail0ff7b3.ts.net/HUMMBL/hummbl-library/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
