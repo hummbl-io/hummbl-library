@@ -1,0 +1,31 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install tools
+        run: pip install bandit semgrep
+      - name: Bandit
+        run: bandit -r src/hummbl_library -f json -o bandit.json || true
+      - name: Semgrep
+        run: semgrep --config=auto src/hummbl_library --json -o semgrep.json || true
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-scan-results
+          path: |
+            bandit.json
+            semgrep.json
