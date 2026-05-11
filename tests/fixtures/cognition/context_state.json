@@ -1,0 +1,21 @@
+{
+  "_fixture_type": "context_state",
+  "input": {
+    "agent_id": "claude-code",
+    "session_id": "sess-1",
+    "total_tokens": 128000,
+    "tokens_used": 64000,
+    "tokens_remaining": 64000,
+    "compression_history": [],
+    "budget_alert_threshold": 0.9
+  },
+  "expected": {
+    "agent_id": "claude-code",
+    "session_id": "sess-1",
+    "total_tokens": 128000,
+    "tokens_used": 64000,
+    "tokens_remaining": 64000,
+    "compression_history": [],
+    "budget_alert_threshold": 0.9
+  }
+}

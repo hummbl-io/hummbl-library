@@ -13,8 +13,8 @@
     "generate": "python ../../scripts/generate_ts_types.py"
   },
   "devDependencies": {
-    "json-schema-to-typescript": "^15.0.0",
-    "typescript": "^5.4.0"
+    "json-schema-to-typescript": "^15.0.4",
+    "typescript": "^5.9.3"
   },
   "license": "Apache-2.0"
 }

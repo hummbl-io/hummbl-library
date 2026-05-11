@@ -1,0 +1,39 @@
+{
+  "_fixture_type": "clp_entry",
+  "input": {
+    "id": "clp-abc123def456",
+    "timestamp": "2026-05-11T07:00:00Z",
+    "agent": "claude-code",
+    "vendor": "anthropic",
+    "model": "claude-4",
+    "type": "lesson",
+    "scope": "project",
+    "content": "Test content",
+    "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "evidence": null,
+    "confidence": 0.9,
+    "supersedes": null,
+    "tags": [],
+    "assurance_level": null,
+    "signature": null,
+    "links": []
+  },
+  "expected": {
+    "id": "clp-abc123def456",
+    "timestamp": "2026-05-11T07:00:00Z",
+    "agent": "claude-code",
+    "vendor": "anthropic",
+    "model": "claude-4",
+    "type": "lesson",
+    "scope": "project",
+    "content": "Test content",
+    "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "evidence": null,
+    "confidence": 0.9,
+    "supersedes": null,
+    "tags": [],
+    "assurance_level": null,
+    "signature": null,
+    "links": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_fixture_type": "memory_entry",
+  "input": {
+    "entry_id": "mem-abc123",
+    "timestamp": "2026-05-11T07:00:00Z",
+    "agent_id": "claude-code",
+    "memory_type": "episodic",
+    "content": "Test memory",
+    "compression_ratio": 1.0,
+    "original_length": 0,
+    "compressed_length": 0,
+    "tags": []
+  },
+  "expected": {
+    "entry_id": "mem-abc123",
+    "timestamp": "2026-05-11T07:00:00Z",
+    "agent_id": "claude-code",
+    "memory_type": "episodic",
+    "content": "Test memory",
+    "compression_ratio": 1.0,
+    "original_length": 0,
+    "compressed_length": 0,
+    "tags": []
+  }
+}

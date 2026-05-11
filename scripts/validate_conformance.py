@@ -21,6 +21,7 @@ from hummbl_library.governance.types import (
     UsageRecord,
 )
 from hummbl_library.bus.types import BusMessage
+from hummbl_library.cognition.types import CLPEntry, ContextState, MemoryEntry
 
 
 FIXTURES_DIR = Path(__file__).parent.parent / "tests" / "fixtures"
@@ -116,6 +117,42 @@ def validate_bus() -> int:
     return exit_code
 
 
+def validate_cognition() -> int:
+    domain_dir = FIXTURES_DIR / "cognition"
+    if not domain_dir.exists():
+        print("SKIP: no cognition fixtures")
+        return 0
+
+    exit_code = 0
+    for f in sorted(domain_dir.glob("*.json")):
+        data = json.loads(f.read_text())
+        kind = data.get("_fixture_type", f.stem)
+
+        try:
+            if kind == "clp_entry":
+                result = _roundtrip(CLPEntry, data["input"])
+            elif kind == "context_state":
+                result = _roundtrip(ContextState, data["input"])
+            elif kind == "memory_entry":
+                result = _roundtrip(MemoryEntry, data["input"])
+            else:
+                print(f"SKIP: {f.name} (unknown fixture type)")
+                continue
+
+            if result == data["expected"]:
+                print(f"PASS: {f.name}")
+            else:
+                print(f"FAIL: {f.name}")
+                print(f"  expected: {data['expected']}")
+                print(f"  got:      {result}")
+                exit_code = 1
+        except Exception as e:
+            print(f"ERR:  {f.name} -> {e}")
+            exit_code = 1
+
+    return exit_code
+
+
 def main(argv: list[str]) -> int:
     domain = argv[1] if len(argv) > 1 else "all"
 
@@ -131,7 +168,13 @@ def main(argv: list[str]) -> int:
     else:
         bus_code = 0
 
-    return max(gov_code, bus_code)
+    if domain in ("all", "cognition"):
+        print("\n=== Cognition ===")
+        cog_code = validate_cognition()
+    else:
+        cog_code = 0
+
+    return max(gov_code, bus_code, cog_code)
 
 
 if __name__ == "__main__":
