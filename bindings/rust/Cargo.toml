@@ -1,0 +1,14 @@
+[package]
+name = "hummbl-library"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "HUMMBL shared library -- Rust types aligned with JSON schemas"
+repository = "https://anvil.tail0ff7b3.ts.net/HUMMBL/hummbl-library"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+assert_json_diff = "2.0"

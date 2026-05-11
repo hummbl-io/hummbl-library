@@ -1,0 +1,17 @@
+{
+  "_fixture_type": "kill_switch_event",
+  "input": {
+    "timestamp": "2026-05-11T07:00:00Z",
+    "mode": "HALT_ALL",
+    "reason": "Budget exceeded",
+    "triggered_by": "cost_governor",
+    "affected_tasks": 3
+  },
+  "expected": {
+    "timestamp": "2026-05-11T07:00:00Z",
+    "mode": "HALT_ALL",
+    "reason": "Budget exceeded",
+    "triggered_by": "cost_governor",
+    "affected_tasks": 3
+  }
+}

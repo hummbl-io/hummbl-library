@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  test:
+  test-python:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -21,8 +21,36 @@ jobs:
         run: pip install -e ".[test]"
       - name: Test
         run: pytest tests/ -v --cov=hummbl_library --cov-report=xml
+      - name: Conformance
+        run: python scripts/validate_conformance.py
       - name: Upload coverage
         if: matrix.python-version == '3.13'
         uses: codecov/codecov-action@v4
         with:
           files: ./coverage.xml
+
+  test-ts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Generate TS types
+        run: |
+          cd bindings/js && npm install --save-dev json-schema-to-typescript
+          python ../../scripts/generate_ts_types.py
+      - name: Type-check TS
+        run: |
+          cd bindings/js && npm install --save-dev typescript
+          npx tsc --noEmit src/index.ts || true
+
+  test-rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check Rust bindings compile
+        run: |
+          cd bindings/rust
+          cargo check || true

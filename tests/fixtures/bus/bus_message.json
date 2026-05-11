@@ -1,0 +1,21 @@
+{
+  "_fixture_type": "bus_message",
+  "input": {
+    "timestamp": "2026-05-11T07:00:00Z",
+    "from_agent": "claude-code",
+    "to_agent": "all",
+    "msg_type": "STATUS",
+    "message": "Starting task X",
+    "payload": null,
+    "correlation_id": null
+  },
+  "expected": {
+    "timestamp": "2026-05-11T07:00:00Z",
+    "from_agent": "claude-code",
+    "to_agent": "all",
+    "msg_type": "STATUS",
+    "message": "Starting task X",
+    "payload": null,
+    "correlation_id": null
+  }
+}

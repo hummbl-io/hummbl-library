@@ -1,0 +1,29 @@
+{
+  "_fixture_type": "audit_entry",
+  "input": {
+    "timestamp": "2026-05-11T07:00:00Z",
+    "entry_id": "audit-abc123",
+    "intent_id": "intent-1",
+    "task_id": "task-1",
+    "tuple_type": "CONTRACT",
+    "tuple_data": {"name": "test-contract"},
+    "signature": null,
+    "contract_id": null,
+    "capability_token_id": null,
+    "verification_id": null,
+    "amendment_of": null
+  },
+  "expected": {
+    "timestamp": "2026-05-11T07:00:00Z",
+    "entry_id": "audit-abc123",
+    "intent_id": "intent-1",
+    "task_id": "task-1",
+    "tuple_type": "CONTRACT",
+    "tuple_data": {"name": "test-contract"},
+    "signature": null,
+    "contract_id": null,
+    "capability_token_id": null,
+    "verification_id": null,
+    "amendment_of": null
+  }
+}

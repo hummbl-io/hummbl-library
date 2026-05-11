@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hummbl.dev/schemas/bus/bus_message.schema.json",
+  "title": "Bus Message",
+  "description": "Coordination bus TSV message (5-column format).",
+  "type": "object",
+  "required": ["timestamp", "from_agent", "to_agent", "msg_type", "message"],
+  "properties": {
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "description": "ISO 8601 UTC timestamp with Z suffix"
+    },
+    "from_agent": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical sender identity (no parentheticals)"
+    },
+    "to_agent": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Target agent or 'all' for broadcast"
+    },
+    "msg_type": {
+      "type": "string",
+      "enum": [
+        "STATUS", "SITREP", "PROPOSAL", "ACK", "DECISION", "DIRECTIVE",
+        "BLOCKED", "WIP_START", "WIP_END", "MILESTONE", "TASK_REQUEST",
+        "TASK_COMPLETE", "RECEIPT", "HANDOFF", "VETO", "QUESTION"
+      ],
+      "description": "Message type"
+    },
+    "message": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 65536,
+      "description": "Free text message body (tabs/newlines escaped)"
+    },
+    "payload": {
+      "type": ["object", "null"],
+      "description": "Optional structured JSON payload parsed from message"
+    },
+    "correlation_id": {
+      "type": ["string", "null"],
+      "description": "Optional correlation ID for tracing"
+    }
+  },
+  "additionalProperties": false
+}

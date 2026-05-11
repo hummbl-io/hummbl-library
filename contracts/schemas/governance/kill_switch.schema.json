@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hummbl.dev/schemas/governance/kill_switch.schema.json",
+  "title": "Kill Switch",
+  "description": "Kill switch engagement modes and state change events.",
+  "type": "object",
+  "required": ["mode"],
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": ["DISENGAGED", "HALT_NONCRITICAL", "HALT_ALL", "EMERGENCY"],
+      "description": "Current kill switch engagement level"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable reason for engagement"
+    },
+    "triggered_by": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical agent or system that triggered the engagement"
+    },
+    "affected_tasks": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "Number of tasks affected by this engagement"
+    }
+  },
+  "additionalProperties": false
+}

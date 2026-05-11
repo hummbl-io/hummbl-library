@@ -1,0 +1,23 @@
+{
+  "_fixture_type": "usage_record",
+  "input": {
+    "record_id": "usage-abc123",
+    "timestamp": "2026-05-11T07:00:00Z",
+    "provider": "anthropic",
+    "model": "claude-4",
+    "tokens_in": 1000,
+    "tokens_out": 500,
+    "cost": 0.015,
+    "meta": {"session": "sess-1"}
+  },
+  "expected": {
+    "record_id": "usage-abc123",
+    "timestamp": "2026-05-11T07:00:00Z",
+    "provider": "anthropic",
+    "model": "claude-4",
+    "tokens_in": 1000,
+    "tokens_out": 500,
+    "cost": 0.015,
+    "meta": {"session": "sess-1"}
+  }
+}

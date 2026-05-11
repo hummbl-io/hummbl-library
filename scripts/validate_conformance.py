@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Validate conformance fixtures against all language implementations.
+
+Usage:
+    python scripts/validate_conformance.py [domain]
+
+Runs JSON test vectors through Python dataclass round-trips.
+Future: add Rust and JS validation.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from hummbl_library.governance.types import (
+    AuditEntry,
+    BudgetStatus,
+    KillSwitchEvent,
+    UsageRecord,
+)
+from hummbl_library.bus.types import BusMessage
+
+
+FIXTURES_DIR = Path(__file__).parent.parent / "tests" / "fixtures"
+
+
+def _asdict(obj):
+    """Recursively convert dataclass to dict, handling enums."""
+    if hasattr(obj, "__dataclass_fields__"):
+        result = {}
+        for k in obj.__dataclass_fields__:
+            v = getattr(obj, k)
+            if hasattr(v, "name"):  # enum
+                result[k] = v.name
+            elif hasattr(v, "value") and hasattr(v.__class__, "__members__"):
+                result[k] = v.value
+            else:
+                result[k] = _asdict(v)
+        return result
+    elif isinstance(obj, list):
+        return [_asdict(i) for i in obj]
+    elif isinstance(obj, dict):
+        return {k: _asdict(v) for k, v in obj.items()}
+    return obj
+
+
+def _roundtrip(cls, data: dict):
+    """Instantiate dataclass from dict, then re-serialize."""
+    # Simple heuristic: map enum names to values where needed
+    instance = cls(**data)
+    return _asdict(instance)
+
+
+def validate_governance() -> int:
+    domain_dir = FIXTURES_DIR / "governance"
+    if not domain_dir.exists():
+        print("SKIP: no governance fixtures")
+        return 0
+
+    exit_code = 0
+    for f in sorted(domain_dir.glob("*.json")):
+        data = json.loads(f.read_text())
+        kind = data.get("_fixture_type", f.stem)
+
+        try:
+            if kind == "kill_switch_event":
+                result = _roundtrip(KillSwitchEvent, data["input"])
+            elif kind == "budget_status":
+                result = _roundtrip(BudgetStatus, data["input"])
+            elif kind == "audit_entry":
+                result = _roundtrip(AuditEntry, data["input"])
+            elif kind == "usage_record":
+                result = _roundtrip(UsageRecord, data["input"])
+            else:
+                print(f"SKIP: {f.name} (unknown fixture type)")
+                continue
+
+            if result == data["expected"]:
+                print(f"PASS: {f.name}")
+            else:
+                print(f"FAIL: {f.name}")
+                print(f"  expected: {data['expected']}")
+                print(f"  got:      {result}")
+                exit_code = 1
+        except Exception as e:
+            print(f"ERR:  {f.name} -> {e}")
+            exit_code = 1
+
+    return exit_code
+
+
+def validate_bus() -> int:
+    domain_dir = FIXTURES_DIR / "bus"
+    if not domain_dir.exists():
+        print("SKIP: no bus fixtures")
+        return 0
+
+    exit_code = 0
+    for f in sorted(domain_dir.glob("*.json")):
+        data = json.loads(f.read_text())
+        try:
+            result = _roundtrip(BusMessage, data["input"])
+            if result == data["expected"]:
+                print(f"PASS: {f.name}")
+            else:
+                print(f"FAIL: {f.name}")
+                print(f"  expected: {data['expected']}")
+                print(f"  got:      {result}")
+                exit_code = 1
+        except Exception as e:
+            print(f"ERR:  {f.name} -> {e}")
+            exit_code = 1
+
+    return exit_code
+
+
+def main(argv: list[str]) -> int:
+    domain = argv[1] if len(argv) > 1 else "all"
+
+    if domain in ("all", "governance"):
+        print("\n=== Governance ===")
+        gov_code = validate_governance()
+    else:
+        gov_code = 0
+
+    if domain in ("all", "bus"):
+        print("\n=== Bus ===")
+        bus_code = validate_bus()
+    else:
+        bus_code = 0
+
+    return max(gov_code, bus_code)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

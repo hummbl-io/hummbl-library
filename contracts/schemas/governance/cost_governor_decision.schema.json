@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hummbl.dev/schemas/governance/cost_governor_decision.schema.json",
+  "title": "Cost Governor Decision",
+  "description": "Budget status report with governance decision.",
+  "type": "object",
+  "required": ["decision", "rationale"],
+  "properties": {
+    "current_spend": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Current spend in currency units"
+    },
+    "soft_cap": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Soft budget cap (triggers WARN)"
+    },
+    "hard_cap": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Hard budget cap (triggers DENY); null means no hard cap"
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 1,
+      "default": "USD",
+      "description": "Currency code"
+    },
+    "threshold_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Percentage of soft cap currently consumed"
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["ALLOW", "WARN", "DENY"],
+      "description": "Governance decision"
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable rationale for the decision"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hummbl.dev/schemas/governance/circuit_breaker.schema.json",
+  "title": "Circuit Breaker",
+  "description": "Circuit breaker state and configuration.",
+  "type": "object",
+  "required": ["state"],
+  "properties": {
+    "state": {
+      "type": "string",
+      "enum": ["CLOSED", "OPEN", "HALF_OPEN"],
+      "description": "Current circuit breaker state"
+    },
+    "failure_threshold": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 5,
+      "description": "Consecutive failures before tripping OPEN"
+    },
+    "recovery_timeout": {
+      "type": "number",
+      "minimum": 0,
+      "default": 30.0,
+      "description": "Seconds to wait in OPEN before allowing a probe"
+    },
+    "failure_count": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "Current consecutive failure count"
+    },
+    "last_failure_time": {
+      "type": ["number", "null"],
+      "description": "Monotonic timestamp of the last failure (seconds since boot)"
+    }
+  },
+  "additionalProperties": false
+}

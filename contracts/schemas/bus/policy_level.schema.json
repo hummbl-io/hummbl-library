@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hummbl.dev/schemas/bus/policy_level.schema.json",
+  "title": "Policy Level",
+  "description": "Security policy levels for bus message validation.",
+  "type": "object",
+  "required": ["level"],
+  "properties": {
+    "level": {
+      "type": "string",
+      "enum": ["PERMISSIVE", "WARN", "STRICT"],
+      "description": "Validation strictness level"
+    }
+  },
+  "additionalProperties": false
+}
