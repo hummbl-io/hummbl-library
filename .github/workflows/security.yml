@@ -22,11 +22,5 @@ jobs:
         run: bandit -r src/hummbl_library -f json -o bandit.json || true
       - name: Semgrep
         run: semgrep --config=auto src/hummbl_library --json -o semgrep.json || true
-      - name: Upload results
-        if: ${{ github.server_url == 'https://github.com' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: security-scan-results
-          path: |
-            bandit.json
-            semgrep.json
+      - name: Verify scan outputs
+        run: python -c "from pathlib import Path; missing=[p for p in ('bandit.json','semgrep.json') if not Path(p).is_file()]; raise SystemExit('missing scan outputs: '+', '.join(missing) if missing else 0)"
