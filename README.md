@@ -44,7 +44,14 @@ pip install -e ".[dev]"
 
 ```bash
 pytest tests/ -v --cov=hummbl_library
-python scripts/validate_conformance.py
+PYTHONPATH=src python scripts/validate_conformance.py
+```
+
+On Windows PowerShell, set `PYTHONPATH` before running the conformance script:
+
+```powershell
+$env:PYTHONPATH = "src"
+C:\Users\Owner\bin\python.cmd scripts\validate_conformance.py
 ```
 
 ## Generate TypeScript types
@@ -61,3 +68,5 @@ Requires Node.js and `json-schema-to-typescript`.
 - **Python**: 3.11+
 - **Commits**: Conventional Commits
 - **License**: Apache 2.0
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup and validation expectations, and [SECURITY.md](SECURITY.md) for reporting guidance.
