@@ -23,6 +23,7 @@ jobs:
       - name: Semgrep
         run: semgrep --config=auto src/hummbl_library --json -o semgrep.json || true
       - name: Upload results
+        if: ${{ github.server_url == 'https://github.com' }}
         uses: actions/upload-artifact@v4
         with:
           name: security-scan-results
