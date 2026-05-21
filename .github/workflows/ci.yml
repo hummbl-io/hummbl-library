@@ -33,6 +33,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -43,7 +46,11 @@ jobs:
       - name: Type-check TS
         run: |
           cd bindings/js && npm install --save-dev typescript
-          npx tsc --noEmit src/index.ts || true
+          npx tsc --noEmit src/index.ts
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "TypeScript advisory check reported diagnostics; continuing"
+            exit 0
+          }
 
   test-rust:
     runs-on: ubuntu-latest
