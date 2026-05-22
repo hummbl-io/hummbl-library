@@ -1,30 +1,40 @@
 #!/usr/bin/env python3
-"""Validate conformance fixtures against all language implementations.
+# ruff: noqa: E402,I001
+"""Validate conformance fixtures against language implementations.
 
 Usage:
-    python scripts/validate_conformance.py [domain]
+    python scripts/validate_conformance.py [domain] [--language python|rust|typescript|all]
 
-Runs JSON test vectors through Python dataclass round-trips.
-Future: add Rust and JS validation.
+Runs JSON test vectors through Python dataclass round-trips and can invoke the
+Rust and TypeScript binding gates.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
+import os
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+SRC_DIR = ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from hummbl_library.bus.types import BusMessage
+from hummbl_library.cognition.types import CLPEntry, ContextState, MemoryEntry
 from hummbl_library.governance.types import (
     AuditEntry,
     BudgetStatus,
     KillSwitchEvent,
     UsageRecord,
 )
-from hummbl_library.bus.types import BusMessage
-from hummbl_library.cognition.types import CLPEntry, ContextState, MemoryEntry
 
 
-FIXTURES_DIR = Path(__file__).parent.parent / "tests" / "fixtures"
+FIXTURES_DIR = ROOT / "tests" / "fixtures"
 
 
 def _asdict(obj):
@@ -153,8 +163,47 @@ def validate_cognition() -> int:
     return exit_code
 
 
-def main(argv: list[str]) -> int:
-    domain = argv[1] if len(argv) > 1 else "all"
+def validate_rust() -> int:
+    """Run Rust binding conformance tests."""
+    rust_dir = ROOT / "bindings" / "rust"
+    if not rust_dir.exists():
+        print("SKIP: no Rust bindings")
+        return 0
+    return _run(["cargo", "test"], cwd=rust_dir)
+
+
+def validate_typescript() -> int:
+    """Run TypeScript type-boundary build."""
+    ts_dir = ROOT / "bindings" / "js"
+    if not ts_dir.exists():
+        print("SKIP: no TypeScript bindings")
+        return 0
+    return _run(["npm", "run", "build"], cwd=ts_dir)
+
+
+def _run(command: list[str], cwd: Path) -> int:
+    """Run a language gate and return its exit code."""
+    resolved = command[:]
+    executable = shutil.which(resolved[0])
+    if executable is None and os.name == "nt":
+        executable = shutil.which(f"{resolved[0]}.cmd")
+    if executable is not None:
+        resolved[0] = executable
+
+    print(f"RUN: {' '.join(command)} (cwd={cwd.relative_to(ROOT)})")
+    try:
+        completed = subprocess.run(resolved, cwd=cwd, check=False)
+    except FileNotFoundError as exc:
+        print(f"ERR: {command[0]} not found: {exc}")
+        return 127
+    return completed.returncode
+
+
+def validate_python(domain: str) -> int:
+    """Run Python fixture round-trips for the selected domain."""
+    if domain not in ("all", "governance", "bus", "cognition"):
+        print(f"ERR: unsupported domain {domain!r}")
+        return 2
 
     if domain in ("all", "governance"):
         print("\n=== Governance ===")
@@ -175,6 +224,43 @@ def main(argv: list[str]) -> int:
         cog_code = 0
 
     return max(gov_code, bus_code, cog_code)
+
+
+def parse_args(argv: list[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "domain",
+        nargs="?",
+        default="all",
+        choices=("all", "governance", "bus", "cognition"),
+        help="Python fixture domain to validate",
+    )
+    parser.add_argument(
+        "--language",
+        choices=("python", "rust", "typescript", "all"),
+        default="all",
+        help="Language gate to run",
+    )
+    return parser.parse_args(argv[1:])
+
+
+def main(argv: list[str]) -> int:
+    args = parse_args(argv)
+    codes: list[int] = []
+
+    if args.language in ("all", "python"):
+        print("\n=== Python ===")
+        codes.append(validate_python(args.domain))
+
+    if args.language in ("all", "rust"):
+        print("\n=== Rust ===")
+        codes.append(validate_rust())
+
+    if args.language in ("all", "typescript"):
+        print("\n=== TypeScript ===")
+        codes.append(validate_typescript())
+
+    return max(codes) if codes else 0
 
 
 if __name__ == "__main__":

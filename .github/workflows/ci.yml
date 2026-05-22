@@ -21,8 +21,8 @@ jobs:
         run: pip install -e ".[test]"
       - name: Test
         run: pytest tests/ -v --cov=hummbl_library --cov-report=xml
-      - name: Conformance
-        run: python scripts/validate_conformance.py
+      - name: Python conformance
+        run: python scripts/validate_conformance.py --language python
       - name: Upload coverage
         if: matrix.python-version == '3.13'
         uses: codecov/codecov-action@v4
@@ -46,18 +46,15 @@ jobs:
       - name: Type-check TS
         run: |
           cd bindings/js && npm install --save-dev typescript
-          npx tsc --noEmit src/index.ts
-          if ($LASTEXITCODE -ne 0) {
-            Write-Host "TypeScript advisory check reported diagnostics; continuing"
-            exit 0
-          }
+          npm run build
+      - name: TypeScript conformance
+        run: python scripts/validate_conformance.py --language typescript
 
   test-rust:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Check Rust bindings compile
+      - name: Rust conformance
         run: |
-          cd bindings/rust
-          cargo check || true
+          python scripts/validate_conformance.py --language rust
