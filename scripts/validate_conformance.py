@@ -173,12 +173,14 @@ def validate_rust() -> int:
 
 
 def validate_typescript() -> int:
-    """Run TypeScript type-boundary build."""
+    """Run TypeScript type-boundary build and fixture checks."""
     ts_dir = ROOT / "bindings" / "js"
     if not ts_dir.exists():
         print("SKIP: no TypeScript bindings")
         return 0
-    return _run(["npm", "run", "build"], cwd=ts_dir)
+    build_code = _run(["npm", "run", "build"], cwd=ts_dir)
+    conformance_code = _run(["npm", "run", "conformance", "--if-present"], cwd=ts_dir)
+    return max(build_code, conformance_code)
 
 
 def _run(command: list[str], cwd: Path) -> int:
