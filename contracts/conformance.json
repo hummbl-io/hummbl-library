@@ -1,0 +1,77 @@
+{
+  "contract_version": "0.1.0",
+  "status": "active-bootstrap",
+  "canonical_schema_root": "contracts/schemas",
+  "fixture_root": "tests/fixtures",
+  "reference_language": "python",
+  "languages": {
+    "python": {
+      "status": "reference",
+      "command": "python scripts/validate_conformance.py --language python"
+    },
+    "rust": {
+      "status": "conformant-subset",
+      "command": "cargo test",
+      "working_directory": "bindings/rust"
+    },
+    "typescript": {
+      "status": "type-boundary",
+      "command": "npm run build",
+      "working_directory": "bindings/js"
+    },
+    "go": {
+      "status": "planned",
+      "command": null
+    }
+  },
+  "fixtures": [
+    {
+      "id": "bus.bus_message",
+      "fixture": "tests/fixtures/bus/bus_message.json",
+      "schema": "contracts/schemas/bus/bus_message.schema.json",
+      "languages": ["python", "rust"]
+    },
+    {
+      "id": "governance.audit_entry",
+      "fixture": "tests/fixtures/governance/audit_entry.json",
+      "schema": "contracts/schemas/governance/audit_entry.schema.json",
+      "languages": ["python", "rust"]
+    },
+    {
+      "id": "governance.budget_status",
+      "fixture": "tests/fixtures/governance/budget_status.json",
+      "schema": "contracts/schemas/governance/cost_governor_decision.schema.json",
+      "languages": ["python", "rust"]
+    },
+    {
+      "id": "governance.kill_switch_event",
+      "fixture": "tests/fixtures/governance/kill_switch_event.json",
+      "schema": "contracts/schemas/governance/kill_switch.schema.json",
+      "languages": ["python", "rust"]
+    },
+    {
+      "id": "governance.usage_record",
+      "fixture": "tests/fixtures/governance/usage_record.json",
+      "schema": null,
+      "languages": ["python"]
+    },
+    {
+      "id": "cognition.clp_entry",
+      "fixture": "tests/fixtures/cognition/clp_entry.json",
+      "schema": "contracts/schemas/cognition/clp.ledger_entry.schema.json",
+      "languages": ["python"]
+    },
+    {
+      "id": "cognition.context_state",
+      "fixture": "tests/fixtures/cognition/context_state.json",
+      "schema": "contracts/schemas/cognition/clp.shared_state.schema.json",
+      "languages": ["python"]
+    },
+    {
+      "id": "cognition.memory_entry",
+      "fixture": "tests/fixtures/cognition/memory_entry.json",
+      "schema": "contracts/schemas/knowledge/memory-v1.schema.json",
+      "languages": ["python"]
+    }
+  ]
+}
