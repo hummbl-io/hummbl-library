@@ -31,6 +31,17 @@ Issues = "https://anvil.tail0ff7b3.ts.net/HUMMBL/hummbl-library/issues"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.data-files]
+"contracts/schemas/bus" = ["contracts/schemas/bus/*.json"]
+"contracts/schemas/cognition" = ["contracts/schemas/cognition/*.json"]
+"contracts/schemas/eal" = ["contracts/schemas/eal/*.json"]
+"contracts/schemas/foundry" = ["contracts/schemas/foundry/*.json"]
+"contracts/schemas/governance" = ["contracts/schemas/governance/*.json"]
+"contracts/schemas/idp" = ["contracts/schemas/idp/*.json"]
+"contracts/schemas/knowledge" = ["contracts/schemas/knowledge/*.json"]
+"contracts/schemas/lexicon" = ["contracts/schemas/lexicon/*.json"]
+"contracts/schemas/registry" = ["contracts/schemas/registry/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
