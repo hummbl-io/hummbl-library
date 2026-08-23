@@ -8,7 +8,7 @@ on:
 
 jobs:
   test-python:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux]
     strategy:
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
@@ -30,7 +30,7 @@ jobs:
           files: ./coverage.xml
 
   test-ts:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,7 +51,7 @@ jobs:
         run: python scripts/validate_conformance.py --language typescript
 
   test-rust:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux]
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
