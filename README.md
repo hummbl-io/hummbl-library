@@ -1,3 +1,9 @@
+# hummbl-library (archived)
+
+This repo is archived. Shared library code is being consolidated into [hummbl-io/oss](https://github.com/hummbl-io/oss) packages.
+
+---
+
 # hummbl-library
 
 HUMMBL shared library -- cross-project types, schemas, and utilities.
